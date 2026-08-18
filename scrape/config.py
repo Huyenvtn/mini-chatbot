@@ -3,23 +3,33 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = ROOT / "data" / "articles"
+STATE_PATH = ROOT / "data" / "state.json"
+LOGS_DIR = ROOT / "logs"
 DEFAULT_ZENDESK_BASE_URL = "https://support.optisigns.com"
 
 
-def load_dotenv() -> None:
-    env_path = ROOT / ".env"
-    if not env_path.exists():
-        return
-    for line in env_path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip())
+def _ensure_env_loaded() -> None:
+    load_dotenv(ROOT / ".env")
 
 
 def zendesk_base_url() -> str:
-    load_dotenv()
+    _ensure_env_loaded()
     return os.environ.get("ZENDESK_BASE_URL", DEFAULT_ZENDESK_BASE_URL).rstrip("/")
+
+
+def openai_api_key() -> str:
+    _ensure_env_loaded()
+    key = os.environ.get("OPENAI_API_KEY", "")
+    if not key or key.startswith("sk-your-"):
+        raise RuntimeError("OPENAI_API_KEY not set in .env")
+    return key
+
+
+def vector_store_id() -> str | None:
+    _ensure_env_loaded()
+    value = os.environ.get("VECTOR_STORE_ID", "").strip()
+    return value or None
