@@ -23,9 +23,9 @@ def zendesk_base_url() -> str:
 
 def openai_api_key() -> str:
     _ensure_env_loaded()
-    key = os.environ.get("OPENAI_API_KEY", "")
+    key = os.environ.get("API_KEY", "")
     if not key or key.startswith("sk-your-"):
-        raise RuntimeError("OPENAI_API_KEY not set in .env")
+        raise RuntimeError("API_KEY not set")
     return key
 
 
