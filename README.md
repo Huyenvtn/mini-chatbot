@@ -24,6 +24,6 @@ docker run -e API_KEY=... -e VECTOR_STORE_ID=... mini-chatbot
 
 Chunking: OpenAI auto (~800 tokens/chunk).
 
-Daily job logs: *(link after deploy)*
+Daily job logs: https://dashboard.render.com/cron/crn-da29i2ou01pc73avns90/logs
 
-Screenshot: *(Playground — How do I add a YouTube video?)*
+Screenshot: ![How do I add a YouTube video?](docs/playground.png)
