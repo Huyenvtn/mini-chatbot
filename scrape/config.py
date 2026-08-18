@@ -32,4 +32,6 @@ def openai_api_key() -> str:
 def vector_store_id() -> str | None:
     _ensure_env_loaded()
     value = os.environ.get("VECTOR_STORE_ID", "").strip()
-    return value or None
+    if not value or value == "vs_xxx":
+        return None
+    return value

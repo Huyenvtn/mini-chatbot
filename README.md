@@ -1,29 +1,18 @@
 # mini-chatbot
 
-## Setup
-
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.sample .env   # set OPENAI_API_KEY
+copy .env.sample .env
 ```
-
-## Scrape
 
 ```powershell
-python -m scrape
+python -m scrape          # data/articles/*.md
+python -m upload          # copy VECTOR_STORE_ID into .env
+python main.py            # scrape + upload only new/changed files
 ```
 
-Output: `data/articles/*.md`
+Chunking: OpenAI auto (~800 tokens/chunk). Counts: `logs/last_upload.json`, `logs/last_sync.json`.
 
-## Upload md files to Vector Store
-
-```powershell
-python -m upload
-python -m upload --limit 1      # debug: 1 file
-```
-
-After first run, copy `VECTOR_STORE_ID` from output into `.env`.
-
-Chunking (~800 tokens/chunk). Logs: files + estimated chunks in `logs/last_upload.json`.
+Playground: attach vector store, ask *How do I add a YouTube video?* (screenshot below).

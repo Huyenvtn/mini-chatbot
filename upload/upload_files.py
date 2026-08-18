@@ -92,6 +92,13 @@ def upload_markdown_files(
     if limit is not None:
         markdown_files = markdown_files[:limit]
 
+    return upload_selected_markdown_files(markdown_files)
+
+
+def upload_selected_markdown_files(markdown_files: list[Path]) -> UploadResult:
+    if not markdown_files:
+        raise RuntimeError("No markdown files to upload.")
+
     client = OpenAI(api_key=openai_api_key())
     target_vector_store_id = get_or_create_vector_store(client)
     upload_state = load_upload_state()
